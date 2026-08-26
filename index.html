@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="SYSTEM_ERR ARCHIVE — Digital artist portfolio. Concept art, illustration, character design, and experimental digital works.">
+  <title>SYSTEM_ERR ARCHIVE — Portfolio</title>
+
+  <!-- Fonts preload -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css?v=5.9">
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       INTERACTIVE KINETIC GRID BACKGROUND
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <canvas id="kineticGridCanvas" class="kinetic-canvas" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       DECORATIVE VERTICAL LINE
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <div class="vertical-line" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       NAVIGATION
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <nav class="nav" id="nav">
+    <a href="#hero" class="nav__brand" data-scramble>PAGEONFACE</a>
+    <div class="nav__burger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="nav__links">
+      <a href="#about" class="nav__link nav__link--active">ABOUT</a>
+      <a href="#works" class="nav__link">WORKS</a>
+      <a href="#footer" class="nav__link">CONTACT</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       HERO SECTION
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+
+    <!-- Hero Glass Backdrop Blur Overlay for QR Modal -->
+    <div class="hero__blur-backdrop" id="heroBlurBackdrop" aria-hidden="true"></div>
+
+    <!-- Top Telemetry & Index Chips (Photo 2 style) -->
+    <div class="hero__top-chips fade-in">
+      <div class="hero__chip chip--index">
+        <span class="chip__tag">&lt; 25 &gt;</span>
+        <span class="chip__label" data-scramble>25 YEARS_OLD // VOL. 25</span>
+      </div>
+      <div class="hero__chip chip--desc">
+        <span class="chip__tag">&lt; 300 &gt;</span>
+        <span class="chip__label" data-scramble>STANDARDS OF DIGITAL FABRICATION</span>
+      </div>
+    </div>
+
+    <!-- Technical overlay: top-left (Photo 1 style with live coordinates) -->
+    <div class="hero__meta-tl">
+      <span class="meta-text meta-text--bold" data-scramble>/// REF. 001-A</span>
+      <div class="meta-block">
+        <span class="meta-text meta-label-dim">COORD:</span>
+        <span class="meta-text" id="heroCoordLat">45.7640° N,</span>
+        <span class="meta-text" id="heroCoordLng">4.8357° E</span>
+      </div>
+      <div class="meta-block">
+        <span class="meta-text meta-label-dim">SYS_STATUS:</span>
+        <span class="meta-text status-indicator">
+          <span class="status-dot"></span>
+          <span data-scramble>ONLINE</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Left Vertical Rail (ITS ME) - Interactive Trigger for Instagram QR -->
+    <button class="hero__left-rail fade-in" id="heroItsMeBtn" type="button" aria-label="Open Instagram QR Profile"
+      title="Open Instagram QR Profile (@pageonface)">
+      <div class="hero__circle-btn" aria-hidden="true">
+        <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 10L10 4M10 4H5M10 4V9" stroke="currentColor" stroke-width="1.3" />
+        </svg>
+      </div>
+      <div class="hero__vertical-text">
+        <span>I</span>
+        <span>T</span>
+        <span>S</span>
+        <span class="vertical-text__space"></span>
+        <span>M</span>
+        <span>E</span>
+      </div>
+      <div class="hero__rail-arrow">↑</div>
+    </button>
+
+    <!-- Instagram QR Code Cyber Card Modal -->
+    <div class="hero__qr-popup glass" id="heroQrPopup" aria-hidden="true" role="dialog"
+      aria-label="Instagram QR Profile">
+      <div class="qr-popup__header">
+        <div class="qr-popup__tag">[ INSTAGRAM // ACCESS ]</div>
+        <button class="qr-popup__close-btn" id="heroQrClose" aria-label="Close QR Modal">✕</button>
+      </div>
+
+      <div class="qr-popup__body">
+        <div class="qr-popup__frame">
+          <span class="bracket bracket--tl"></span>
+          <span class="bracket bracket--tr"></span>
+          <span class="bracket bracket--bl"></span>
+          <span class="bracket bracket--br"></span>
+          <div class="qr-popup__scanner-line" aria-hidden="true"></div>
+          <img src="assets/images/qr-instagram.svg" alt="Instagram @pageonface QR Code" class="qr-popup__image">
+        </div>
+
+        <div class="qr-popup__info">
+          <span class="qr-popup__user" data-scramble>@PAGEONFACE</span>
+          <span class="qr-popup__meta">CGI // VFX // AI EXPERIMENTS</span>
+        </div>
+      </div>
+
+      <div class="qr-popup__footer">
+        <a href="https://www.instagram.com/pageonface/" target="_blank" rel="noopener noreferrer"
+          class="qr-popup__link-btn">
+          <span>OPEN PROFILE</span>
+          <span class="btn-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Data Matrix Stream (live matrix effect) -->
+    <div class="hero__matrix-stream glass fade-in fade-in-delay-1">
+      <div class="matrix-stream__header">
+        <span class="stream-dot">●</span>
+        <span class="meta-label">TELEMETRY_STREAM</span>
+      </div>
+      <div class="matrix-stream__body">
+        <div class="matrix-code" id="matrixLine1">01010110 01101111</div>
+        <div class="matrix-code" id="matrixLine2">MEM: 0x88F2_LOCKED</div>
+        <div class="matrix-code" id="matrixLine3">CRC32: 9A4F82C1</div>
+      </div>
+    </div>
+
+    <!-- Left Callout to Main Image (Photo 2 style) -->
+    <div class="hero__callout hero__callout--left fade-in fade-in-delay-1">
+      <div class="callout__line callout__line--left"></div>
+      <div class="callout__badge">[ ⍒ ]</div>
+      <div class="callout__content">
+        <span class="callout__text" data-scramble>SCAN_TARGET: NIZHNIY NOVGOROD</span>
+        <span class="callout__meta" data-scramble>FREQ: 842.12 MHz // GAIN: +14dB</span>
+      </div>
+    </div>
+
+    <!-- Right Callout to Main Image (Photo 2 style) -->
+    <div class="hero__callout hero__callout--right fade-in fade-in-delay-1">
+      <div class="callout__dot"></div>
+      <div class="callout__line callout__line--right"></div>
+      <div class="callout__badge">[ ⚠ ]</div>
+      <div class="callout__content">
+        <span class="callout__text" data-scramble>TELEMETRY: THERMAL_MATRIX</span>
+        <span class="callout__meta" data-scramble>CORE_TEMP: 312.4° K // DENSITY: 98%</span>
+      </div>
+    </div>
+
+    <!-- Main container: horizontal guideline + image card -->
+    <div class="hero__container">
+      <div class="hero__guideline" aria-hidden="true"></div>
+
+      <!-- Central Image with framing & brackets -->
+      <div class="hero__mockup-wrapper fade-in">
+        <div class="hero__image-clean">
+          <!-- Radial gradient blur halo behind the character -->
+          <div class="hero__radial-blur" aria-hidden="true"></div>
+
+          <img src="assets/images/hero1.png" alt="Featured Concept Artwork" id="heroImage">
+
+          <!-- Image Corner Framing, Reticles & Leader Connecting Arrows to Surrounding Blocks -->
+          <div class="image-frame-brackets">
+            <span class="bracket bracket--tl"></span>
+            <span class="bracket bracket--tr"></span>
+            <span class="bracket bracket--bl"></span>
+            <span class="bracket bracket--br"></span>
+            <span class="reticle reticle--tl">+</span>
+            <span class="reticle reticle--tr">+</span>
+            <span class="reticle reticle--bl">+</span>
+            <span class="reticle reticle--br">+</span>
+            <span class="frame-tag frame-tag--tl" id="heroFrameTag" data-scramble>FRAME_01 // 680×510</span>
+
+            <!-- Connecting Arrow Leaders with Pulsing Dots to Each Surrounding Block -->
+            <!-- 1. To Top-Left Coordinates (REF. 001-A) -->
+            <div class="hero-arrow-leader hero-arrow-leader--meta-tl" aria-hidden="true">
+              <div class="callout__dot"></div>
+              <div class="leader__line leader__line--meta-tl"></div>
+            </div>
+
+
+
+            <!-- 3. To Top Chip 2 (< 300 > STANDARDS) -->
+            <div class="hero-arrow-leader hero-arrow-leader--chip2" aria-hidden="true">
+              <div class="callout__dot"></div>
+              <div class="leader__line leader__line--chip2"></div>
+            </div>
+
+
+
+            <!-- 5. To Left Rail (ITS ME) -->
+            <div class="hero-arrow-leader hero-arrow-leader--left-rail" aria-hidden="true">
+
+              <div class="leader__line leader__line--left-rail"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical overlay: floating on bottom-left of central image -->
+        <div class="hero__overlay-bl glass">
+          <div class="terminal-line" data-scramble>&gt; INITIALIZING SEQUENCE ...</div>
+          <div class="terminal-line" data-scramble>&gt; LOADING TEXTURES ...</div>
+          <div class="terminal-line terminal-line--done">[DONE]</div>
+        </div>
+
+        <!-- Technical overlay: floating on bottom-right of central image (Barcode) -->
+        <div class="hero__barcode glass">
+          <div class="barcode__scanner-line" aria-hidden="true"></div>
+          <div class="barcode__lines">
+            <span class="barcode__line" style="width:4px"></span>
+            <span class="barcode__line" style="width:8px"></span>
+            <span class="barcode__line" style="width:4px"></span>
+            <span class="barcode__line" style="width:12px"></span>
+            <span class="barcode__line" style="width:4px"></span>
+            <span class="barcode__line" style="width:8px"></span>
+            <span class="barcode__line" style="width:4px"></span>
+            <span class="barcode__line" style="width:16px"></span>
+            <span class="barcode__line" style="width:4px"></span>
+            <span class="barcode__line" style="width:4px"></span>
+          </div>
+          <div class="barcode__number meta-text" id="heroBarcodeNum" data-scramble>9 780201 379624</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content: Scroll Down Arrow to WHO AM I? (Mobile) & CTA Button (Desktop) -->
+    <div class="hero__content">
+      <a href="#about" class="hero__scroll-square" id="heroScrollDown" aria-label="Scroll to Who Am I">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <polyline points="19 12 12 19 5 12"></polyline>
+        </svg>
+      </a>
+      <a href="#about" class="hero__btn hero__btn--desktop" data-scramble>VIEW DETAILS ///</a>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       ABOUT SECTION
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="about" id="about">
+
+    <!-- Technical meta: top-right -->
+    <div class="about__meta">
+      <span class="meta-text">/// SEC. 02-B</span>
+      <span class="meta-text">DATA_NODE: ACTIVE</span>
+    </div>
+
+    <div class="about__grid fade-in">
+
+      <!-- Left: Headline Column -->
+      <div class="about__headline-col">
+
+        <!-- Heading -->
+        <div class="about__heading-wrap glass" style="padding: 0;">
+          <h2 class="about__heading">
+            <span>WHO</span>
+            <em>AM I?</em>
+          </h2>
+        </div>
+
+        <!-- Tag bar -->
+        <div class="about__tag-bar glass fade-in fade-in-delay-1">
+          <span class="meta-label">SYSTEM_ERR ARCHIVE</span>
+          <span class="meta-text">EST. 2024</span>
+        </div>
+
+        <!-- Small photo with corner brackets and label badge -->
+        <div class="about__photo-small crosshair-bracket fade-in fade-in-delay-2">
+          <span class="bracket-tl" aria-hidden="true"></span>
+          <img src="assets/images/my1.JPG" alt="Creator Portrait 1">
+          <!-- Label badge -->
+          <div class="photo-label">
+            <span class="meta-text">FIG. 01 — STUDIO ARCHIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Content Column -->
+      <div class="about__content-col">
+
+        <!-- Text panel -->
+        <div class="about__text-panel glass fade-in fade-in-delay-2">
+          <div class="about__paragraph">
+            <p>My name is Sergey Kislyaev, a 25-year-old digital artist. For most of my journey, I have worked as an
+              independent freelancer, and for the past year, I have also been actively expanding my experience in a
+              studio environment. I create end-to-end visual content by integrating 3D animation, video editing, and AI
+              pipelines with a focus on clean, tech-driven aesthetics. Leveraging a background in sound design and
+              music, I can also take on basic audio tasks whenever needed.</p>
+          </div>
+          <div class="about__divider"></div>
+
+          <!-- Office metadata -->
+          <div class="about__info-meta">
+            <div class="about__info-col">
+              <span class="meta-label-dim">Head office:</span>
+              <span class="meta-label">RUSSIA, NIZHNY NOVGOROD</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Large photo with bracket and label -->
+        <div class="about__photo-large crosshair-bracket fade-in fade-in-delay-3">
+          <span class="bracket-tl" aria-hidden="true"></span>
+          <img src="assets/images/me1.png" alt="Creator Portrait 2">
+          <!-- Label badge -->
+          <div class="photo-label">
+            <span class="meta-text">FIG. 02 — WORKSPACE SESSION</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       WORKS / CONTINUOUS MARQUEE STREAM SECTION
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="works" id="works">
+
+    <!-- Header bar -->
+    <div class="works__header">
+      <!-- Title group -->
+      <div class="works__title-group glass">
+        <h2 class="works__title" data-scramble>WORKS</h2>
+        <div class="works__title-divider" aria-hidden="true"></div>
+        <span class="works__counter">&lt; STREAM // 07 PROJECTS &gt;</span>
+      </div>
+
+      <!-- Controls & Telemetry Stream info -->
+      <div class="works__controls-group">
+        <div class="works__nav-arrows">
+          <button class="works__arrow-btn" id="worksScrollPrev" aria-label="Previous Projects"
+            title="Previous Project (←)">
+            <span>←</span>
+          </button>
+          <button class="works__arrow-btn" id="worksScrollNext" aria-label="Next Projects" title="Next Project (→)">
+            <span>→</span>
+          </button>
+        </div>
+
+        <div class="works__stream-status glass">
+          <span class="status-dot"></span>
+          <span class="meta-label">CONTINUOUS_DATA_STREAM</span>
+          <span class="meta-text meta-label-dim">[ PAUSE_ON_HOVER ]</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dual Row Marquee Showcase -->
+    <div class="works__marquee-wrapper fade-in">
+
+      <!-- Edge Fade Gradients -->
+      <div class="marquee__fade marquee__fade--left" aria-hidden="true"></div>
+      <div class="marquee__fade marquee__fade--right" aria-hidden="true"></div>
+
+      <!-- Row 1: Primary Visual Works (Moving Left) -->
+      <div class="marquee-row marquee-row--left">
+        <div class="marquee-track">
+
+          <!-- Card 1 -->
+          <div class="work-card glass" data-work-id="1" role="button" tabindex="0">
+            <div class="work-card__image">
+              <img src="assets/images/works/work-01.jpg" alt="Thermal Defense">
+              <div class="work-card__badge">[ 01 // BIO-ARMOR ]</div>
+            </div>
+            <div class="work-card__info">
+              <h3 class="work-card__title" data-scramble>THERMAL DEFENSE</h3>
+              <p class="work-card__specs">TACTICAL COMPOSITE // 840 GSM</p>
+              <div class="work-card__meta">
+                <span class="meta-text">DURABILITY: 98%</span>
+                <span class="meta-text">STATUS: DEPLOYED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="work-card glass" data-work-id="2" role="button" tabindex="0">
+            <div class="work-card__image">
+              <img src="assets/images/works/work-02.jpg" alt="Neo-Stride Chassis">
+              <div class="work-card__badge">[ 02 // FOOTWEAR ]</div>
+            </div>
+            <div class="work-card__info">
+              <h3 class="work-card__title" data-scramble>NEO-STRIDE SHELL</h3>
+              <p class="work-card__specs">ADAPTIVE PNEUMATIC // KINETIC DAMPING</p>
+              <div class="work-card__meta">
+                <span class="meta-text">AGILITY: 75%</span>
+                <span class="meta-text">STATUS: ARCHIVED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="work-card glass" data-work-id="3" role="button" tabindex="0">
+            <div class="work-card__image">
+              <img src="assets/images/works/work-03.jpg" alt="Chrono Insulator">
+              <div class="work-card__badge">[ 03 // OUTERWEAR ]</div>
+            </div>
+            <div class="work-card__info">
+              <h3 class="work-card__title" data-scramble>CHRONO VEST</h3>
+              <p class="work-card__specs">CRYOGENIC SEAL // HYDROPHOBIC MEMBRANE</p>
+              <div class="work-card__meta">
+                <span class="meta-text">THERMAL: -40°C</span>
+                <span class="meta-text">STATUS: PROTOTYPE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="work-card glass" data-work-id="4" role="button" tabindex="0">
+            <div class="work-card__image">
+              <img src="assets/images/works/work-04.jpg" alt="Echo Fragments">
+              <div class="work-card__badge">[ 04 // GENERATIVE ]</div>
+            </div>
+            <div class="work-card__info">
+              <h3 class="work-card__title" data-scramble>ECHO FRAGMENTS</h3>
+              <p class="work-card__specs">PROCEDURAL VECTORS // ENTROPY MATRIX</p>
+              <div class="work-card__meta">
+                <span class="meta-text">DENSITY: 94%</span>
+                <span class="meta-text">STATUS: RENDERED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="work-card glass" data-work-id="5" role="button" tabindex="0">
+            <div class="work-card__image">
+              <img src="assets/images/works/work-05.jpg" alt="Synapse Matrix">
+              <div class="work-card__badge">[ 05 // HARDWARE ]</div>
+            </div>
+            <div class="work-card__info">
+              <h3 class="work-card__title" data-scramble>SYNAPSE VISOR</h3>
+              <p class="work-card__specs">NEURAL INTERFACE // CARBON LATTICE</p>
+              <div class="work-card__meta">
+                <span class="meta-text">LATENCY: 4MS</span>
+                <span class="meta-text">STATUS: VERIFIED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Duplicate Set for Seamless Continuous Loop -->
+          <div class="work-card glass" data-work-id="1" role="button" tabindex="0" aria-hidden="true">
+            <div class="work-card__image">
+              <img src="assets/images/works/work-01.jpg" alt="">
+              <div class="work-card__badge">[ 01 // BIO-ARMOR ]</div>
+            </div>
+            <div class="work-card__info">
+              <h3 class="work-card__title">THERMAL DEFENSE</h3>
+              <p class="work-card__specs">TACTICAL COMPOSITE // 840 GSM</p>
+              <div class="work-card__meta">
+                <span class="meta-text">DURABILITY: 98%</span>
+                <span class="meta-text">STATUS: DEPLOYED</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-card glass" data-work-id="2" role="button" tabindex="0" aria-hidden="true">
+            <div class="work-card__image">
+              <img src="assets/images/works/work-02.jpg" alt="">
+              <div class="work-card__badge">[ 02 // FOOTWEAR ]</div>
+            </div>
+            <div class="work-card__info">
+              <h3 class="work-card__title">NEO-STRIDE SHELL</h3>
+              <p class="work-card__specs">ADAPTIVE PNEUMATIC // KINETIC DAMPING</p>
+              <div class="work-card__meta">
+                <span class="meta-text">AGILITY: 75%</span>
+                <span class="meta-text">STATUS: ARCHIVED</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-card glass" data-work-id="3" role="button" tabindex="0" aria-hidden="true">
+            <div class="work-card__image">
+              <img src="assets/images/works/work-03.jpg" alt="">
+              <div class="work-card__badge">[ 03 // OUTERWEAR ]</div>
+            </div>
+            <div class="work-card__info">
+              <h3 class="work-card__title">CHRONO VEST</h3>
+              <p class="work-card__specs">CRYOGENIC SEAL // HYDROPHOBIC MEMBRANE</p>
+              <div class="work-card__meta">
+                <span class="meta-text">THERMAL: -40°C</span>
+                <span class="meta-text">STATUS: PROTOTYPE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-card glass" data-work-id="4" role="button" tabindex="0" aria-hidden="true">
+            <div class="work-card__image">
+              <img src="assets/images/works/work-04.jpg" alt="">
+              <div class="work-card__badge">[ 04 // GENERATIVE ]</div>
+            </div>
+            <div class="work-card__info">
+              <h3 class="work-card__title">ECHO FRAGMENTS</h3>
+              <p class="work-card__specs">PROCEDURAL VECTORS // ENTROPY MATRIX</p>
+              <div class="work-card__meta">
+                <span class="meta-text">DENSITY: 94%</span>
+                <span class="meta-text">STATUS: RENDERED</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-card glass" data-work-id="5" role="button" tabindex="0" aria-hidden="true">
+            <div class="work-card__image">
+              <img src="assets/images/works/work-05.jpg" alt="">
+              <div class="work-card__badge">[ 05 // HARDWARE ]</div>
+            </div>
+            <div class="work-card__info">
+              <h3 class="work-card__title">SYNAPSE VISOR</h3>
+              <p class="work-card__specs">NEURAL INTERFACE // CARBON LATTICE</p>
+              <div class="work-card__meta">
+                <span class="meta-text">LATENCY: 4MS</span>
+                <span class="meta-text">STATUS: VERIFIED</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Row 2: Capability & Telemetry Stream (Moving Right / Reverse) -->
+      <div class="marquee-row marquee-row--right">
+        <div class="marquee-track">
+
+          <!-- Spec Tile 1 -->
+          <div class="spec-tile glass">
+            <div class="spec-tile__header">
+              <span class="matrix-icon">⊞</span>
+              <span class="meta-label">THERMAL DEFENSE MATRIX</span>
+            </div>
+            <div class="spec-tile__body">
+              <div class="spec-tile__bar">
+                <div class="spec-tile__bar-fill" style="transform: scaleX(0.98)"></div>
+              </div>
+              <div class="spec-tile__footer">
+                <span class="meta-text">CRC32: 0x98A1_OK</span>
+                <span class="meta-label">98% INTEGRITY</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spec Tile 2 -->
+          <div class="spec-tile glass">
+            <div class="spec-tile__header">
+              <span class="matrix-icon">⤢</span>
+              <span class="meta-label">KINETIC DISPERSION</span>
+            </div>
+            <div class="spec-tile__body">
+              <div class="spec-tile__bar">
+                <div class="spec-tile__bar-fill" style="transform: scaleX(0.75)"></div>
+              </div>
+              <div class="spec-tile__footer">
+                <span class="meta-text">PRESSURE: 12.4 BAR</span>
+                <span class="meta-label">75% EFFICIENCY</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spec Tile 3 -->
+          <div class="spec-tile glass">
+            <div class="spec-tile__header">
+              <span class="matrix-icon">⌘</span>
+              <span class="meta-label">PROCEDURAL RENDERING</span>
+            </div>
+            <div class="spec-tile__body">
+              <div class="spec-tile__bar">
+                <div class="spec-tile__bar-fill" style="transform: scaleX(0.94)"></div>
+              </div>
+              <div class="spec-tile__footer">
+                <span class="meta-text">FREQ: 842.12 MHz</span>
+                <span class="meta-label">94% DENSITY</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spec Tile 4 -->
+          <div class="spec-tile glass">
+            <div class="spec-tile__header">
+              <span class="matrix-icon">⎈</span>
+              <span class="meta-label">NEURAL INTERFACE LINK</span>
+            </div>
+            <div class="spec-tile__body">
+              <div class="spec-tile__bar">
+                <div class="spec-tile__bar-fill" style="transform: scaleX(0.91)"></div>
+              </div>
+              <div class="spec-tile__footer">
+                <span class="meta-text">LATENCY: 4.2 MS</span>
+                <span class="meta-label">91% BANDWIDTH</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Duplicate Set for Row 2 -->
+          <div class="spec-tile glass" aria-hidden="true">
+            <div class="spec-tile__header">
+              <span class="matrix-icon">⊞</span>
+              <span class="meta-label">THERMAL DEFENSE MATRIX</span>
+            </div>
+            <div class="spec-tile__body">
+              <div class="spec-tile__bar">
+                <div class="spec-tile__bar-fill" style="transform: scaleX(0.98)"></div>
+              </div>
+              <div class="spec-tile__footer">
+                <span class="meta-text">CRC32: 0x98A1_OK</span>
+                <span class="meta-label">98% INTEGRITY</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-tile glass" aria-hidden="true">
+            <div class="spec-tile__header">
+              <span class="matrix-icon">⤢</span>
+              <span class="meta-label">KINETIC DISPERSION</span>
+            </div>
+            <div class="spec-tile__body">
+              <div class="spec-tile__bar">
+                <div class="spec-tile__bar-fill" style="transform: scaleX(0.75)"></div>
+              </div>
+              <div class="spec-tile__footer">
+                <span class="meta-text">PRESSURE: 12.4 BAR</span>
+                <span class="meta-label">75% EFFICIENCY</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-tile glass" aria-hidden="true">
+            <div class="spec-tile__header">
+              <span class="matrix-icon">⌘</span>
+              <span class="meta-label">PROCEDURAL RENDERING</span>
+            </div>
+            <div class="spec-tile__body">
+              <div class="spec-tile__bar">
+                <div class="spec-tile__bar-fill" style="transform: scaleX(0.94)"></div>
+              </div>
+              <div class="spec-tile__footer">
+                <span class="meta-text">FREQ: 842.12 MHz</span>
+                <span class="meta-label">94% DENSITY</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-tile glass" aria-hidden="true">
+            <div class="spec-tile__header">
+              <span class="matrix-icon">⎈</span>
+              <span class="meta-label">NEURAL INTERFACE LINK</span>
+            </div>
+            <div class="spec-tile__body">
+              <div class="spec-tile__bar">
+                <div class="spec-tile__bar-fill" style="transform: scaleX(0.91)"></div>
+              </div>
+              <div class="spec-tile__footer">
+                <span class="meta-text">LATENCY: 4.2 MS</span>
+                <span class="meta-label">91% BANDWIDTH</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <footer class="footer" id="footer">
+    <div class="footer__container">
+      <h2 class="footer__title" data-scramble>PAGEONFACE</h2>
+      <div class="footer__socials">
+        <!-- Instagram Link -->
+        <a href="https://www.instagram.com/pageonface/" target="_blank" rel="noopener noreferrer"
+          class="footer__icon-btn" aria-label="Instagram Profile" title="Instagram (@pageonface)">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="5.5" stroke="currentColor" stroke-width="2" />
+            <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2" />
+            <circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" />
+          </svg>
+        </a>
+
+        <!-- Behance Link -->
+        <a href="https://www.behance.net/pageonface" target="_blank" rel="noopener noreferrer" class="footer__icon-btn"
+          aria-label="Behance Portfolio" title="Behance Portfolio">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M7.8 11.2c1.3-.3 2.1-1.1 2.1-2.4 0-1.8-1.4-2.8-3.6-2.8H1.5v12h5.1c2.4 0 4-1.2 4-3.3 0-1.6-1-2.9-2.8-3.5zm-3.8-3h2.1c1.2 0 1.9.5 1.9 1.4 0 .9-.7 1.4-1.9 1.4H4V8.2zm2.4 7.6H4v-3.2h2.4c1.3 0 2.1.6 2.1 1.6 0 1.1-.8 1.6-2.1 1.6zM17.1 9c-2.9 0-4.8 2.1-4.8 5 0 3.1 2 5.1 5 5.1 2.4 0 4.1-1.3 4.6-3.4h-2.3c-.3.8-1.2 1.3-2.3 1.3-1.6 0-2.6-1-2.7-2.4h7.4c.1-.3.1-.7.1-1 0-2.8-1.8-4.6-5-4.6zm-2.5 4c.2-1.2 1.1-2 2.4-2 1.3 0 2.2.8 2.3 2h-4.7zM14.6 6.8h5.1v1.5h-5.1V6.8z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       PROJECT DETAILS EXPANDED MODAL OVERLAY (Multi-Media Gallery & Software Stack)
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <div class="project-modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="project-modal__backdrop" id="modalBackdrop"></div>
+    <div class="project-modal__dialog">
+
+      <!-- Modal Header with Project Switcher & Close -->
+      <div class="project-modal__header">
+        <div class="project-modal__badge" id="modalBadge">[ 01 // 3D_CGI ]</div>
+
+        <!-- Project Switcher Navigation (Previous / Next Project) -->
+        <div class="modal-project-nav">
+          <button class="modal-nav-btn" id="modalPrevProject" aria-label="Previous Project"
+            title="Previous Project (←)">
+            <span>[ ← PREV ]</span>
+          </button>
+          <span class="modal-nav-counter" id="modalProjectCounter">PROJECT 01 / 05</span>
+          <button class="modal-nav-btn" id="modalNextProject" aria-label="Next Project" title="Next Project (→)">
+            <span>[ NEXT → ]</span>
+          </button>
+        </div>
+
+        <button class="project-modal__close" id="modalClose" aria-label="Close project modal" title="Close (ESC)">
+          <span class="close-text-desktop">[ ESC / ✕ ]</span>
+          <span class="close-text-mobile">✕</span>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="project-modal__body">
+
+        <!-- Left: Multi-Media Gallery Stage (Photos & Videos) -->
+        <div class="project-modal__media-col">
+          <div class="project-modal__media-stage" id="modalMediaStage">
+            <!-- Dynamic Media Container (Image or Video injected by JS) -->
+            <div class="modal-media-wrap" id="modalMediaWrap">
+              <img src="assets/Portf/1_1.jpg" alt="Project artwork" id="modalImage">
+            </div>
+
+            <!-- Media Gallery Overlay Arrows & Counter -->
+            <div class="modal-gallery-controls" id="modalGalleryControls">
+              <button class="gallery-arrow gallery-arrow--prev" id="modalMediaPrev"
+                aria-label="Previous Media Item">‹</button>
+              <span class="gallery-counter" id="modalMediaCounter">MEDIA: 01 / 03</span>
+              <button class="gallery-arrow gallery-arrow--next" id="modalMediaNext"
+                aria-label="Next Media Item">›</button>
+            </div>
+
+            <!-- Corner Tech Brackets -->
+            <div class="modal-brackets">
+              <span class="bracket bracket--tl"></span>
+              <span class="bracket bracket--tr"></span>
+              <span class="bracket bracket--bl"></span>
+              <span class="bracket bracket--br"></span>
+            </div>
+          </div>
+
+          <!-- Thumbnail Strip for Multi-Photo / Video Switching -->
+          <div class="modal-thumbnails" id="modalThumbnails">
+            <!-- Thumbnails injected dynamically by JS -->
+          </div>
+
+          <!-- Project External / Live Link Button -->
+          <div class="modal-link-wrap">
+            <button type="button" class="project-modal__btn" id="modalCta" aria-label="Open project external link">
+              <span>LINK PROJECT ///</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Details & Technical Specifications Column -->
+        <div class="project-modal__details">
+          <div class="project-modal__meta-top">
+            <span class="meta-label" id="modalCategory">3D ANIMATION &amp; VIDEO EDITING</span>
+            <span class="meta-text meta-label-dim" id="modalDate">ARCHIVE // 2024</span>
+          </div>
+
+          <h2 class="project-modal__title" id="modalTitle" data-scramble>THERMAL DEFENSE</h2>
+
+          <div class="project-modal__divider"></div>
+
+          <!-- Project Overview Narrative -->
+          <div class="project-modal__desc-wrap">
+            <span class="meta-label-dim">PROJECT_OVERVIEW:</span>
+            <p class="project-modal__desc" id="modalDesc">
+              End-to-end visual production combining 3D character animation, procedural dynamic simulation, and
+              cinematic post-processing.
+            </p>
+          </div>
+
+          <!-- Technical Specifications & Software Stack -->
+          <div class="project-modal__specs-wrap">
+            <span class="meta-label-dim">TECHNICAL_SPECIFICATIONS // SOFTWARE_STACK:</span>
+
+            <!-- Software Chips -->
+            <div class="modal-software-tags" id="modalSoftware">
+              <!-- e.g. BLENDER, UNREAL ENGINE, AFTER EFFECTS, COMFY_UI -->
+            </div>
+
+            <div class="modal-sub-divider"></div>
+
+            <!-- Pipeline Breakdown & Specs -->
+            <div class="project-modal__spec-list" id="modalSpecs">
+              <!-- populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/main.js?v=5.9"></script>
+
+</body>
+
+</html>
